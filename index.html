@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juegos Gamer 2027 - Descarga Juegos Gratis para PC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #0b0e14; color: #e2e8f0; }
+        .game-card { transition: transform 0.2s ease, border-color 0.2s ease; }
+        .game-card:hover { transform: translateY(-4px); border-color: #10b981; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <header class="bg-[#111622] border-b border-slate-800 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+            <a href="#" onclick="resetAll()" class="flex items-center gap-3">
+                <div class="bg-emerald-500 text-slate-950 p-2.5 rounded-xl font-extrabold text-xl">
+                    <i class="fa-solid fa-gamepad"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-extrabold tracking-tight text-white">JUEGOS <span class="text-emerald-400">GAMER 2027</span></span>
+                    <span class="block text-[10px] text-slate-400 uppercase tracking-widest">Descargas Gratis PC</span>
+                </div>
+            </a>
+
+            <div class="relative w-full md:w-96">
+                <input type="text" id="searchBox" onkeyup="filtrarJuegos()" placeholder="Buscar juego por nombre..." class="w-full bg-[#1a2234] text-sm text-white placeholder-slate-400 pl-10 pr-4 py-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-emerald-500">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-sm"></i>
+            </div>
+
+            <button onclick="abrirModalPedir()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-sm transition">
+                <i class="fa-solid fa-plus mr-1"></i> Pedir Juego
+            </button>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 py-2.5 border-t border-slate-800 flex items-center gap-2 overflow-x-auto text-xs font-semibold">
+            <button onclick="filtrarGenero('Todos', this)" class="cat-btn bg-emerald-500 text-slate-950 px-3.5 py-1.5 rounded-lg whitespace-nowrap">Todos</button>
+            <button onclick="filtrarGenero('Acción', this)" class="cat-btn bg-[#1a2234] text-slate-300 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg whitespace-nowrap">Acción</button>
+            <button onclick="filtrarGenero('Aventura', this)" class="cat-btn bg-[#1a2234] text-slate-300 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg whitespace-nowrap">Aventura</button>
+            <button onclick="filtrarGenero('RPG', this)" class="cat-btn bg-[#1a2234] text-slate-300 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg whitespace-nowrap">RPG</button>
+            <button onclick="filtrarGenero('Deportes', this)" class="cat-btn bg-[#1a2234] text-slate-300 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg whitespace-nowrap">Deportes</button>
+            <button onclick="filtrarGenero('Carreras', this)" class="cat-btn bg-[#1a2234] text-slate-300 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg whitespace-nowrap">Carreras</button>
+            <button onclick="filtrarGenero('Terror', this)" class="cat-btn bg-[#1a2234] text-slate-300 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg whitespace-nowrap">Terror</button>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-8">
+        <div class="relative rounded-2xl overflow-hidden mb-10 border border-slate-800 bg-[#131926]">
+            <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/library_hero.jpg" alt="Cyberpunk 2077" class="w-full h-64 sm:h-80 object-cover opacity-40">
+            <div class="absolute inset-0 bg-gradient-to-r from-[#0b0e14] via-[#0b0e14]/80 to-transparent flex flex-col justify-center p-6 sm:p-10">
+                <span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-bold px-3 py-1 rounded-full w-fit mb-3">DESTACADO 2027</span>
+                <h1 class="text-2xl sm:text-4xl font-extrabold text-white mb-2">Cyberpunk 2077: Phantom Liberty</h1>
+                <p class="text-slate-300 text-sm sm:text-base max-w-xl mb-5">Explora Night City con la edición completa en Español. Incluye el juego base actualizado y toda la expansión.</p>
+                <button onclick="abrirDescarga('Cyberpunk 2077: Phantom Liberty', 'RPG', '85.4 GB', 'Español / Inglés', 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/header.jpg')" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-6 py-2.5 rounded-xl text-sm w-fit transition">
+                    <i class="fa-solid fa-download mr-1"></i> Descargar Gratis
+                </button>
+            </div>
+        </div>
+
+        <div class="flex items-center justify-between mb-6 pb-3 border-b border-slate-800">
+            <div class="flex items-center gap-3">
+                <div class="w-1.5 h-7 bg-emerald-500 rounded-full"></div>
+                <h2 id="tituloSeccion" class="text-xl sm:text-2xl font-extrabold text-white uppercase">Últimos lanzamientos</h2>
+            </div>
+            <span class="text-xs text-slate-400 bg-slate-800 px-3 py-1 rounded-lg">100% Gratis</span>
+        </div>
+
+        <div id="listaJuegos" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <div class="game-item game-card bg-[#131926] border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between" data-title="grand theft auto v gta 5" data-genre="Acción">
+                <div>
+                    <div class="relative h-44 bg-slate-900">
+                        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg" alt="GTA V" class="w-full h-full object-cover">
+                        <span class="absolute top-2.5 left-2.5 bg-black/80 text-emerald-400 text-[11px] font-bold px-2.5 py-1 rounded-lg">Acción</span>
+                        <span class="absolute bottom-2 right-2 bg-slate-900/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded">105 GB</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-base font-bold text-white mb-1">Grand Theft Auto V</h3>
+                        <p class="text-xs text-slate-400 line-clamp-2">Vive la historia entrelazada de Michael, Franklin y Trevor en la ciudad de Los Santos.</p>
+                    </div>
+                </div>
+                <div class="px-4 pb-4 pt-2 border-t border-slate-800 flex items-center justify-between text-xs">
+                    <span class="text-slate-400"><i class="fa-solid fa-language text-emerald-400 mr-1"></i> Español</span>
+                    <button onclick="abrirDescarga('Grand Theft Auto V', 'Acción', '105 GB', 'Español / Multi', 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg')" class="text-emerald-400 font-bold hover:underline">Descargar →</button>
+                </div>
+            </div>
+
+            <div class="game-item game-card bg-[#131926] border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between" data-title="red dead redemption 2" data-genre="Aventura">
+                <div>
+                    <div class="relative h-44 bg-slate-900">
+                        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg" alt="Red Dead Redemption 2" class="w-full h-full object-cover">
+                        <span class="absolute top-2.5 left-2.5 bg-black/80 text-emerald-400 text-[11px] font-bold px-2.5 py-1 rounded-lg">Aventura</span>
+                        <span class="absolute bottom-2 right-2 bg-slate-900/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded">118 GB</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-base font-bold text-white mb-1">Red Dead Redemption 2</h3>
+                        <p class="text-xs text-slate-400 line-clamp-2">Una épica historia sobre el honor y la lealtad en el corazón del salvaje oeste americano.</p>
+                    </div>
+                </div>
+                <div class="px-4 pb-4 pt-2 border-t border-slate-800 flex items-center justify-between text-xs">
+                    <span class="text-slate-400"><i class="fa-solid fa-language text-emerald-400 mr-1"></i> Español</span>
+                    <button onclick="abrirDescarga('Red Dead Redemption 2', 'Aventura', '118 GB', 'Español / Inglés', 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg')" class="text-emerald-400 font-bold hover:underline">Descargar →</button>
+                </div>
+            </div>
+
+            <div class="game-item game-card bg-[#131926] border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between" data-title="resident evil 4 remake" data-genre="Terror">
+                <div>
+                    <div class="relative h-44 bg-slate-900">
+                        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/header.jpg" alt="Resident Evil 4" class="w-full h-full object-cover">
+                        <span class="absolute top-2.5 left-2.5 bg-black/80 text-emerald-400 text-[11px] font-bold px-2.5 py-1 rounded-lg">Terror</span>
+                        <span class="absolute bottom-2 right-2 bg-slate-900/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded">58.2 GB</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-base font-bold text-white mb-1">Resident Evil 4 Remake</h3>
+                        <p class="text-xs text-slate-400 line-clamp-2">Acompaña a Leon S. Kennedy en su misión para rescatar a la hija del presidente.</p>
+                    </div>
+                </div>
+                <div class="px-4 pb-4 pt-2 border-t border-slate-800 flex items-center justify-between text-xs">
+                    <span class="text-slate-400"><i class="fa-solid fa-language text-emerald-400 mr-1"></i> Español Latino</span>
+                    <button onclick="abrirDescarga('Resident Evil 4 Remake', 'Terror', '58.2 GB', 'Español Latino', 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/header.jpg')" class="text-emerald-400 font-bold hover:underline">Descargar →</button>
+                </div>
+            </div>
+
+            <div class="game-item game-card bg-[#131926] border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between" data-title="forza horizon 5" data-genre="Carreras">
+                <div>
+                    <div class="relative h-44 bg-slate-900">
+                        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1551360/header.jpg" alt="Forza Horizon 5" class="w-full h-full object-cover">
+                        <span class="absolute top-2.5 left-2.5 bg-black/80 text-emerald-400 text-[11px] font-bold px-2.5 py-1 rounded-lg">Carreras</span>
+                        <span class="absolute bottom-2 right-2 bg-slate-900/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded">112 GB</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-base font-bold text-white mb-1">Forza Horizon 5 Premium</h3>
+                        <p class="text-xs text-slate-400 line-clamp-2">Conduce cientos de autos increíbles por los paisajes abiertos de México.</p>
+                    </div>
+                </div>
+                <div class="px-4 pb-4 pt-2 border-t border-slate-800 flex items-center justify-between text-xs">
+                    <span class="text-slate-400"><i class="fa-solid fa-language text-emerald-400 mr-1"></i> Español</span>
+                    <button onclick="abrirDescarga('Forza Horizon 5 Premium', 'Carreras', '112 GB', 'Español / Multi', 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1551360/header.jpg')" class="text-emerald-400 font-bold hover:underline">Descargar →</button>
+                </div><div class="game-item game-card bg-[#131926] border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between" data-title="attack on titan 3 deluxe edition shingeki no kyojin" data-genre="Acción">
+                <div>
+                    <div class="relative h-44 bg-slate-900">
+                        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/601050/header.jpg" alt="Attack on Titan" class="w-full h-full object-cover">
+                        <span class="absolute top-2.5 left-2.5 bg-black/80 text-emerald-400 text-[11px] font-bold px-2.5 py-1 rounded-lg">Acción</span>
+                        <span class="absolute bottom-2 right-2 bg-slate-900/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded">42.0 GB</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-base font-bold text-white mb-1">Attack on Titan 3: Deluxe Edition</h3>
+                        <p class="text-xs text-slate-400 line-clamp-2">Enfréntate a los titanes con el equipo de maniobras tridimensionales en esta edición completa.</p>
+                    </div>
+                </div>
+                <div class="px-4 pb-4 pt-2 border-t border-slate-800 flex items-center justify-between text-xs">
+                    <span class="text-slate-400"><i class="fa-solid fa-language text-emerald-400 mr-1"></i> Español / Japonés</span>
+                    <button onclick="abrirDescarga('Attack on Titan 3: Deluxe Edition', 'Acción', '42.0 GB', 'Español / Japonés', 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/601050/header.jpg')" class="text-emerald-400 font-bold hover:underline">Descargar →</button>
+                </div>
+            </div>
+
+            <div class="game-item game-card bg-[#131926] border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between" data-title="the legend of zelda ocarina of time remake" data-genre="Aventura">
+                <div>
+                    <div class="relative h-44 bg-slate-900">
+                        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/header.jpg" alt="Ocarina of Time Remake" class="w-full h-full object-cover">
+                        <span class="absolute top-2.5 left-2.5 bg-black/80 text-emerald-400 text-[11px] font-bold px-2.5 py-1 rounded-lg">Aventura</span>
+                        <span class="absolute bottom-2 right-2 bg-slate-900/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded">18.4 GB</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-base font-bold text-white mb-1">The Legend of Zelda: Ocarina of Time Remake</h3>
+                        <p class="text-xs text-slate-400 line-clamp-2">Revive la clásica aventura de Link a través del tiempo por Hyrule con gráficos renovados.</p>
+                    </div>
+                </div>
+                <div class="px-4 pb-4 pt-2 border-t border-slate-800 flex items-center justify-between text-xs">
+                    <span class="text-slate-400"><i class="fa-solid fa-language text-emerald-400 mr-1"></i> Español</span>
+                    <button onclick="abrirDescarga('The Legend of Zelda: Ocarina of Time Remake', 'Aventura', '18.4 GB', 'Español / Inglés', 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/header.jpg')" class="text-emerald-400 font-bold hover:underline">Descargar →</button>
+                </div>
+            </div>
+
+            <div class="game-item game-card bg-[#131926] border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between" data-title="naruto shippuden ultimate ninja storm trilogy" data-genre="Acción">
+                <div>
+                    <div class="relative h-44 bg-slate-900">
+                        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/349040/header.jpg" alt="Naruto Storm Trilogy" class="w-full h-full object-cover">
+                        <span class="absolute top-2.5 left-2.5 bg-black/80 text-emerald-400 text-[11px] font-bold px-2.5 py-1 rounded-lg">Acción</span>
+                        <span class="absolute bottom-2 right-2 bg-slate-900/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded">24.6 GB</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-base font-bold text-white mb-1">Naruto Shippuden: Ultimate Ninja Storm Trilogy</h3>
+                        <p class="text-xs text-slate-400 line-clamp-2">Incluye los tres primeros títulos de la saga Storm con combates frenéticos y modo historia.</p>
+                    </div>
+                </div>
+                <div class="px-4 pb-4 pt-2 border-t border-slate-800 flex items-center justify-between text-xs">
+                    <span class="text-slate-400"><i class="fa-solid fa-language text-emerald-400 mr-1"></i> Español / Japonés</span>
+                    <button onclick="abrirDescarga('Naruto Shippuden: Ultimate Ninja Storm Trilogy', 'Acción', '24.6 GB', 'Español / Japonés', 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/349040/header.jpg')" class="text-emerald-400 font-bold hover:underline">Descargar →</button>
+                </div>
+            </div>
+
+            <div class="game-item game-card bg-[#131926] border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between" data-title="dragon ball sparking zero ultimate edition" data-genre="Acción">
+                <div>
+                    <div class="relative h-44 bg-slate-900">
+                        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1790600/header.jpg" alt="Dragon Ball Sparking Zero" class="w-full h-full object-cover">
+                        <span class="absolute top-2.5 left-2.5 bg-black/80 text-emerald-400 text-[11px] font-bold px-2.5 py-1 rounded-lg">Acción</span>
+                        <span class="absolute bottom-2 right-2 bg-slate-900/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded">31.5 GB</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-base font-bold text-white mb-1">Dragon Ball: Sparking! ZERO Ultimate Edition</h3>
+                        <p class="text-xs text-slate-400 line-clamp-2">Batallas en arenas destructibles con un enorme plantel de personajes de todo el universo Dragon Ball.</p>
+                    </div>
+                </div>
+                <div class="px-4 pb-4 pt-2 border-t border-slate-800 flex items-center justify-between text-xs">
+                    <span class="text-slate-400"><i class="fa-solid fa-language text-emerald-400 mr-1"></i> Español Latino</span>
+                    <button onclick="abrirDescarga('Dragon Ball: Sparking! ZERO Ultimate Edition', 'Acción', '31.5 GB', 'Español Latino', 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1790600/header.jpg')" class="text-emerald-400 font-bold hover:underline">Descargar →</button>
+                </div>
+            </div>
+
+            <div class="game-item game-card bg-[#131926] border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between" data-title="gta 6 grand theft auto vi" data-genre="Acción">
+                <div>
+                    <div class="relative h-44 bg-slate-900">
+                        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg" alt="GTA 6" class="w-full h-full object-cover">
+                        <span class="absolute top-2.5 left-2.5 bg-black/80 text-emerald-400 text-[11px] font-bold px-2.5 py-1 rounded-lg">Acción</span>
+                        <span class="absolute bottom-2 right-2 bg-slate-900/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded">145 GB</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-base font-bold text-white mb-1">GTA 6</h3>
+                        <p class="text-xs text-slate-400 line-clamp-2">Explora el estado de Leonida y Vice City en una nueva historia de mundo abierto llena de acción.</p>
+                    </div>
+                </div>
+                <div class="px-4 pb-4 pt-2 border-t border-slate-800 flex items-center justify-between text-xs">
+                    <span class="text-slate-400"><i class="fa-solid fa-language text-emerald-400 mr-1"></i> Español / Multi</span>
+                    <button onclick="abrirDescarga('GTA 6', 'Acción', '145 GB', 'Español / Multi', 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg')" class="text-emerald-400 font-bold hover:underline">Descargar →</button>
+                </div>
+            </div>
+
+            <div class="game-item game-card bg-[#131926] border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between" data-title="minecraft java edition" data-genre="Aventura">
+                <div>
+                    <div class="relative h-44 bg-slate-900">
+                        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1672970/header.jpg" alt="Minecraft Java" class="w-full h-full object-cover">
+                        <span class="absolute top-2.5 left-2.5 bg-black/80 text-emerald-400 text-[11px] font-bold px-2.5 py-1 rounded-lg">Aventura</span>
+                        <span class="absolute bottom-2 right-2 bg-slate-900/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded">2.4 GB</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-base font-bold text-white mb-1">Minecraft Java Edition</h3>
+                        <p class="text-xs text-slate-400 line-clamp-2">Construye, explora y sobrevive en mundos generados proceduralmente con soporte completo de mods y servidores.</p>
+                    </div>
+                </div>
+                <div class="px-4 pb-4 pt-2 border-t border-slate-800 flex items-center justify-between text-xs">
+                    <span class="text-slate-400"><i class="fa-solid fa-language text-emerald-400 mr-1"></i> Español</span>
+                    <button onclick="abrirDescarga('Minecraft Java Edition', 'Aventura', '2.4 GB', 'Español / Multi', 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1672970/header.jpg')" class="text-emerald-400 font-bold hover:underline">Descargar →</button>
+                </div>
+            </div>
+
+            <div class="game-item game-card bg-[#131926] border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between" data-title="minecraft dungeons" data-genre="RPG">
+                <div>
+                    <div class="relative h-44 bg-slate-900">
+                        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1672970/header.jpg" alt="Minecraft Dungeons" class="w-full h-full object-cover">
+                        <span class="absolute top-2.5 left-2.5 bg-black/80 text-emerald-400 text-[11px] font-bold px-2.5 py-1 rounded-lg">RPG</span>
+                        <span class="absolute bottom-2 right-2 bg-slate-900/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded">8.1 GB</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-base font-bold text-white mb-1">Minecraft Dungeons</h3>
+                        <p class="text-xs text-slate-400 line-clamp-2">Aventura de acción y mazmorras inspirada en los clásicos dungeon crawlers en el universo de Minecraft.</p>
+                    </div>
+                </div>
+                <div class="px-4 pb-4 pt-2 border-t border-slate-800 flex items-center justify-between text-xs">
+                    <span class="text-slate-400"><i class="fa-solid fa-language text-emerald-400 mr-1"></i> Español</span>
+                    <button onclick="abrirDescarga('Minecraft Dungeons', 'RPG', '8.1 GB', 'Español / Multi', 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1672970/header.jpg')" class="text-emerald-400 font-bold hover:underline">Descargar →</button>
+                </div>
+            </div>
+
+            <div class="game-item game-card bg-[#131926] border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between" data-title="minecraft legends" data-genre="Aventura">
+                <div>
+                    <div class="relative h-44 bg-slate-900">
+                        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1928870/header.jpg" alt="Minecraft Legends" class="w-full h-full object-cover">
+                        <span class="absolute top-2.5 left-2.5 bg-black/80 text-emerald-400 text-[11px] font-bold px-2.5 py-1 rounded-lg">Aventura</span>
+                        <span class="absolute bottom-2 right-2 bg-slate-900/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded">14.2 GB</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-base font-bold text-white mb-1">Minecraft Legends</h3>
+                        <p class="text-xs text-slate-400 line-clamp-2">Lidera a tus aliados para defender el Supermundo de la invasión de los piglins en acción y estrategia.</p>
+                    </div>
+                </div>
+                <div class="px-4 pb-4 pt-2 border-t border-slate-800 flex items-center justify-between text-xs">
+                    <span class="text-slate-400"><i class="fa-solid fa-language text-emerald-400 mr-1"></i> Español</span>
+                    <button onclick="abrirDescarga('Minecraft Legends', 'Aventura', '14.2 GB', 'Español / Multi', 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1928870/header.jpg')" class="text-emerald-400 font-bold hover:underline">Descargar →</button>
+                </div>
+            </div>
+            </div><div class="game-item game-card bg-[#131926] border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between" data-title="god of war ragnarok" data-genre="Acción">
+                <div>
+                    <div class="relative h-44 bg-slate-900">
+                        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2322010/header.jpg" alt="God of War Ragnarök" class="w-full h-full object-cover">
+                        <span class="absolute top-2.5 left-2.5 bg-black/80 text-emerald-400 text-[11px] font-bold px-2.5 py-1 rounded-lg">Acción</span>
+                        <span class="absolute bottom-2 right-2 bg-slate-900/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded">98.5 GB</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-base font-bold text-white mb-1">God of War Ragnarök</h3>
+                        <p class="text-xs text-slate-400 line-clamp-2">Kratos y Atreus recorren los nueve reinos enfrentando dioses y monstruos nórdicos.</p>
+                    </div>
+                </div>
+                <div class="px-4 pb-4 pt-2 border-t border-slate-800 flex items-center justify-between text-xs">
+                    <span class="text-slate-400"><i class="fa-solid fa-language text-emerald-400 mr-1"></i> Español Latino</span>
+                    <button onclick="abrirDescarga('God of War Ragnarök', 'Acción', '98.5 GB', 'Español Latino', 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2322010/header.jpg')" class="text-emerald-400 font-bold hover:underline">Descargar →</button>
+                </div>
+            </div>
+
+            <div class="game-item game-card bg-[#131926] border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between" data-title="elden ring shadow of the erdtree" data-genre="RPG">
+                <div>
+                    <div class="relative h-44 bg-slate-900">
+                        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg" alt="Elden Ring" class="w-full h-full object-cover">
+                        <span class="absolute top-2.5 left-2.5 bg-black/80 text-emerald-400 text-[11px] font-bold px-2.5 py-1 rounded-lg">RPG</span>
+                        <span class="absolute bottom-2 right-2 bg-slate-900/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded">68.0 GB</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-base font-bold text-white mb-1">Elden Ring + DLC</h3>
+                        <p class="text-xs text-slate-400 line-clamp-2">Álzate, Sinluz, y conviértete en el Señor del Círculo en las Tierras Intermedias.</p>
+                    </div>
+                </div>
+                <div class="px-4 pb-4 pt-2 border-t border-slate-800 flex items-center justify-between text-xs">
+                    <span class="text-slate-400"><i class="fa-solid fa-language text-emerald-400 mr-1"></i> Español</span>
+                    <button onclick="abrirDescarga('Elden Ring + DLC', 'RPG', '68.0 GB', 'Español / Inglés', 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg')" class="text-emerald-400 font-bold hover:underline">Descargar →</button>
+                </div>
+            </div>
+
+            <div class="game-item game-card bg-[#131926] border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between" data-title="ea sports fc 25 fifa" data-genre="Deportes">
+                <div>
+                    <div class="relative h-44 bg-slate-900">
+                        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2669320/header.jpg" alt="EA Sports FC 25" class="w-full h-full object-cover">
+                        <span class="absolute top-2.5 left-2.5 bg-black/80 text-emerald-400 text-[11px] font-bold px-2.5 py-1 rounded-lg">Deportes</span>
+                        <span class="absolute bottom-2 right-2 bg-slate-900/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded">46.8 GB</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-base font-bold text-white mb-1">EA Sports FC 25</h3>
+                        <p class="text-xs text-slate-400 line-clamp-2">Juega con los mejores clubes y selecciones del mundo con el nuevo modo Rush 5v5.</p>
+                    </div>
+                </div>
+                <div class="px-4 pb-4 pt-2 border-t border-slate-800 flex items-center justify-between text-xs">
+                    <span class="text-slate-400"><i class="fa-solid fa-language text-emerald-400 mr-1"></i> Español</span>
+                    <button onclick="abrirDescarga('EA Sports FC 25', 'Deportes', '46.8 GB', 'Español / Multi', 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2669320/header.jpg')" class="text-emerald-400 font-bold hover:underline">Descargar →</button>
+                </div>
+            </div>
+
+            <div class="game-item game-card bg-[#131926] border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between" data-title="hollow knight" data-genre="Aventura">
+                <div>
+                    <div class="relative h-44 bg-slate-900">
+                        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/header.jpg" alt="Hollow Knight" class="w-full h-full object-cover">
+                        <span class="absolute top-2.5 left-2.5 bg-black/80 text-emerald-400 text-[11px] font-bold px-2.5 py-1 rounded-lg">Aventura</span>
+                        <span class="absolute bottom-2 right-2 bg-slate-900/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded">7.5 GB</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-base font-bold text-white mb-1">Hollow Knight: Voidheart</h3>
+                        <p class="text-xs text-slate-400 line-clamp-2">Forja tu propio camino en Hallownest, un vasto reino subterráneo lleno de secretos.</p>
+                    </div>
+                </div>
+                <div class="px-4 pb-4 pt-2 border-t border-slate-800 flex items-center justify-between text-xs">
+                    <span class="text-slate-400"><i class="fa-solid fa-language text-emerald-400 mr-1"></i> Español</span>
+                    <button onclick="abrirDescarga('Hollow Knight: Voidheart', 'Aventura', '7.5 GB', 'Español / Inglés', 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/header.jpg')" class="text-emerald-400 font-bold hover:underline">Descargar →</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="sinResultados" class="hidden text-center py-12 bg-[#131926] rounded-2xl border border-slate-800 mt-6">
+            <p class="text-slate-300 font-bold mb-2">No se encontraron juegos con ese nombre</p>
+            <button onclick="resetAll()" class="bg-emerald-500 text-slate-950 font-bold px-4 py-2 rounded-lg text-xs">Ver todos los juegos</button>
+        </div>
+    </main>
+
+    <footer class="bg-[#111622] border-t border-slate-800 mt-12 py-6 text-center text-xs text-slate-400">
+        <p class="font-bold text-white mb-1">JUEGOS GAMER 2027 © Todos los derechos reservados</p>
+        <p>Descarga juegos gratis y completos para PC en 1 link.</p>
+    </footer>
+
+    <div id="modalDescarga" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50">
+        <div class="bg-[#131926] border border-slate-700 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+            <div class="relative h-48">
+                <img id="mImg" src="" alt="Portada" class="w-full h-full object-cover">
+                <button onclick="cerrarModal()" class="absolute top-3 right-3 bg-black/70 hover:bg-red-500 text-white w-8 h-8 rounded-full">✕</button>
+            </div>
+            <div class="p-6">
+                <h3 id="mTitulo" class="text-2xl font-extrabold text-white mb-3"></h3>
+                <div class="grid grid-cols-3 gap-2 bg-[#0b0e14] p-3 rounded-xl border border-slate-800 text-xs mb-5">
+                    <div><span class="text-slate-500 block">Género</span><strong id="mGenero" class="text-white"></strong></div>
+                    <div><span class="text-slate-500 block">Peso</span><strong id="mPeso" class="text-emerald-400"></strong></div>
+                    <div><span class="text-slate-500 block">Idioma</span><strong id="mIdioma" class="text-white"></strong></div>
+                </div>
+                <p class="text-xs font-bold text-slate-400 uppercase mb-3">Selecciona un servidor gratuito:</p>
+                <div class="grid grid-cols-3 gap-2.5">
+                    <button onclick="iniciarDescarga('MediaFire')" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 rounded-xl text-xs">MediaFire</button>
+                    <button onclick="iniciarDescarga('MEGA')" class="bg-red-600 hover:bg-red-500 text-white font-bold py-2.5 rounded-xl text-xs">MEGA</button>
+                    <button onclick="iniciarDescarga('Google Drive')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-xs">Drive</button>
+                </div>
+                <p id="msgServidor" class="hidden mt-4 text-center text-xs text-emerald-400 bg-emerald-500/10 py-2 rounded-lg border border-emerald-500/20"></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalPedir" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50">
+        <div class="bg-[#131926] border border-slate-700 rounded-2xl max-w-md w-full p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-white">Pedir un Juego</h3>
+                <button onclick="cerrarModalPedir()" class="text-slate-400 hover:text-white">✕</button>
+            </div>
+            <input type="text" id="inputPedido" placeholder="Escribe el nombre del juego..." class="w-full bg-[#0b0e14] border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white mb-4">
+            <button onclick="enviarPedido()" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-2.5 rounded-xl text-sm">Enviar Solicitud</button>
+        </div>
+    </div>
+
+    <script>
+        let generoActual = 'Todos';
+        function filtrarGenero(genero, boton) {
+            generoActual = genero;
+            document.querySelectorAll('.cat-btn').forEach(b => {
+                b.classList.remove('bg-emerald-500', 'text-slate-950');
+                b.classList.add('bg-[#1a2234]', 'text-slate-300');
+            });
+            boton.classList.remove('bg-[#1a2234]', 'text-slate-300');
+            boton.classList.add('bg-emerald-500', 'text-slate-950');
+            document.getElementById('tituloSeccion').innerText = genero === 'Todos' ? 'Últimos lanzamientos' : 'Juegos de ' + genero;
+            filtrarJuegos();
+        }
+        function filtrarJuegos() {
+            const texto = document.getElementById('searchBox').value.toLowerCase();
+            const tarjetas = document.querySelectorAll('.game-item');
+            let visibles = 0;
+            tarjetas.forEach(card => {
+                const titulo = card.getAttribute('data-title');
+                const genre = card.getAttribute('data-genre');
+                if (titulo.includes(texto) && (generoActual === 'Todos' || genre === generoActual)) {
+                    card.style.display = 'flex';
+                    visibles++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            document.getElementById('sinResultados').style.display = visibles === 0 ? 'block' : 'none';
+        }
+        function resetAll() {
+            document.getElementById('searchBox').value = '';
+            filtrarGenero('Todos', document.querySelector('.cat-btn'));
+        }
+        function abrirDescarga(titulo, genero, peso, idioma, img) {
+            document.getElementById('mTitulo').innerText = titulo;
+            document.getElementById('mGenero').innerText = genero;
+            document.getElementById('mPeso').innerText = peso;
+            document.getElementById('mIdioma').innerText = idioma;
+            document.getElementById('mImg').src = img;
+            document.getElementById('msgServidor').classList.add('hidden');
+            document.getElementById('modalDescarga').classList.remove('hidden');
+            document.getElementById('modalDescarga').classList.add('flex');
+        }
+        function cerrarModal() {
+            document.getElementById('modalDescarga').classList.add('hidden');
+            document.getElementById('modalDescarga').classList.remove('flex');
+        }
+        function iniciarDescarga(servidor) {
+            const msg = document.getElementById('msgServidor');
+            msg.innerText = 'Iniciando descarga gratuita desde ' + servidor + '...';
+            msg.classList.remove('hidden');
+        }
+        function abrirModalPedir() {
+            document.getElementById('modalPedir').classList.remove('hidden');
+            document.getElementById('modalPedir').classList.add('flex');
+        }
+        function cerrarModalPedir() {
+            document.getElementById('modalPedir').classList.add('hidden');
+            document.getElementById('modalPedir').classList.remove('flex');
+        }
+        function enviarPedido() {
+            const juego = document.getElementById('inputPedido').value;
+            if(juego.trim() !== '') {
+                alert('¡Listo! Agregaremos "' + juego + '" pronto a Juegos Gamer 2027.');
+                document.getElementById('inputPedido').value = '';
+                cerrarModalPedir();
+            }
+        }
+    </script>
+</body>
+</html>
